@@ -17,8 +17,15 @@ export class AppRouter {
         router.post(
             "/auth/register",
             AuthValidor.registerValidationRules,
-            AuthValidor.validateRegisterValidationRules,
+            AuthValidor.checkAuthValidationErrors,
             this.appHanlder.registerNewUser
+        );
+
+        router.post(
+            "/auth/login",
+            AuthValidor.loginValidationRules,
+            AuthValidor.checkAuthValidationErrors,
+            this.appHanlder.loginUser
         );
 
         return router;
