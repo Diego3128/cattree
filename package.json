@@ -1,0 +1,33 @@
+{
+  "name": "cattree",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "dev:nodemon": "nodemon src/index.ts",
+    "start": "npm run build && node ./dist/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "colors": "^1.4.0",
+    "dotenv": "^17.4.2",
+    "env-var": "^7.5.0",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "mongoose": "^9.7.1",
+    "slug": "^11.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/getenv": "^1.0.3",
+    "@types/node": "^25.9.3",
+    "@types/slug": "^5.0.9",
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}

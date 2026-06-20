@@ -1,0 +1,15 @@
+import { config } from "dotenv";
+import { get } from "env-var"
+import { ColoredLog } from "../adapters/colors.adapter";
+
+config({ quiet: true }); //Load .env file into process.env
+
+export const environments = {
+    MONGO_URI: get("MONGODB_CONNECTION_STRING").required().asUrlString(),
+    DB_NAME: get("DB_NAME").required().asString(),
+    PORT: get("PORT").required().asPortNumber(),
+    PROD: get("PROD").required().asBool(),
+};
+if (!environments.PROD) {
+    ColoredLog.info(JSON.stringify(environments));
+}
