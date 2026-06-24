@@ -3,7 +3,7 @@ import colors from "colors";
 
 export class ColoredLog {
     public static success(text: string) {
-        return console.log(colors.bgGreen.black.bold(text));
+        return console.log(colors.bgGreen.white.bold(text));
     }
 
     public static error(text: string) {

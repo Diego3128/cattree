@@ -2,7 +2,6 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import FormErrorLabel from "./shared/components/FormErrorLabel";
 import type { RegisterForm } from "../interfaces";
 
-
 export default function RegisterView() {
   const initalValues: RegisterForm = {
     handle: "",
@@ -16,7 +15,7 @@ export default function RegisterView() {
     register,
     handleSubmit,
     watch,
-    formState: { errors,  },
+    formState: { errors },
   } = useForm<RegisterForm>({ defaultValues: initalValues });
 
   const passwordValue = watch("password");
@@ -51,6 +50,11 @@ export default function RegisterView() {
               <input
                 {...register("handle", {
                   required: "The handle is required",
+                  maxLength: {
+                    value: 30,
+                    message:
+                      "The handle must be less or equal to 30 characters",
+                  },
                 })}
                 type="text"
                 id="handle"
@@ -74,6 +78,11 @@ export default function RegisterView() {
               <input
                 {...register("name", {
                   required: "The fullname is required",
+                  maxLength: {
+                    value: 30,
+                    message:
+                      "The full name must be less or equal to 30 characters",
+                  },
                 })}
                 type="text"
                 id="name"
@@ -98,8 +107,8 @@ export default function RegisterView() {
                   required: "The email is required",
                   pattern: {
                     value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                    message: "The email is not valid"
-                  }
+                    message: "The email is not valid",
+                  },
                 })}
                 type="email"
                 id="email"
@@ -122,6 +131,15 @@ export default function RegisterView() {
               <input
                 {...register("password", {
                   required: "The password is required",
+                  maxLength: {
+                    value: 30,
+                    message:
+                      "The password must be less or equal to 30 characters",
+                  },
+                  minLength: {
+                    value: 6,
+                    message: "The password must at less 6 characters long",
+                  },
                 })}
                 type="password"
                 id="password"
@@ -144,7 +162,8 @@ export default function RegisterView() {
               <input
                 {...register("passwordConfirmation", {
                   required: "The password confirmation is required",
-                  validate: (value)=> value === passwordValue || "The passwords do not match"
+                  validate: (value) =>
+                    value === passwordValue || "The passwords do not match",
                 })}
                 type="password"
                 id="passwordConfirmation"

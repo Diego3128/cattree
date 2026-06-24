@@ -4,7 +4,7 @@ import { AuthValidor } from "./config/middlewares/auth-validator.middleware";
 
 export class AppRouter {
     //main controller
-    private appHanlder = new AppHandler();
+    private appHandler = new AppHandler();
 
     get routes() {
         // set up object with routes
@@ -18,14 +18,14 @@ export class AppRouter {
             "/auth/register",
             AuthValidor.registerValidationRules,
             AuthValidor.checkAuthValidationErrors,
-            this.appHanlder.registerNewUser
+            this.appHandler.registerNewUser
         );
 
         router.post(
             "/auth/login",
             AuthValidor.loginValidationRules,
             AuthValidor.checkAuthValidationErrors,
-            this.appHanlder.loginUser
+            this.appHandler.loginUser
         );
 
         return router;
