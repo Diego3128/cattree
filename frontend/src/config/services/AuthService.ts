@@ -3,6 +3,9 @@ import type { RegisterForm, LoginForm } from "../../interfaces";
 import { axiosClient } from "../api/axios";
 
 export class AuthService {
+
+  static JWT_KEY = 'AUTH_TOKEN';
+
   /**
    * This method registers an user & returns an object with the success status and an array of messages
    * @param data RegisterForm
@@ -49,7 +52,9 @@ export class AuthService {
     let messages: string[] = [];
     try {
       const res = await axiosClient.post(`/api/v1/auth/login`, data);
-      // console.log({res});
+      const token = res.data.jwt ?? null;
+      AuthService.saveTokenLocally(token);
+
       const message =
         (res.data.message as string) || "Account created successfully";
       messages = [...messages, message];
@@ -76,4 +81,8 @@ export class AuthService {
       };
     }
   };
+
+  static saveTokenLocally = (token: string)=> {
+    window.localStorage.setItem(AuthService.JWT_KEY, token);
+  }
 }
