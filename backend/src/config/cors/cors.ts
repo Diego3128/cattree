@@ -3,8 +3,13 @@ import { environments } from "../envs/environments";
 
 export const corsOptions: CorsOptions = {
   origin: (requestOrigin, callback) => {
-    console.log({furl: environments.FRONTED_URL});
-    if (requestOrigin === environments.FRONTED_URL) {
+
+    const whiteList = [environments.FRONTED_URL];
+    const apiTest = process.argv.includes("--api");
+    // console.log({whiteList, apiTest});
+
+    //let pass valid origins or when the execution command includes the '--api' flag
+    if (whiteList.includes(requestOrigin) || apiTest) {
       callback(null, true);
     } else {
       callback(new Error(`Invalid origin '${requestOrigin}'`));

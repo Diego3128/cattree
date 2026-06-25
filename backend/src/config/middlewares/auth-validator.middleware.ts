@@ -53,7 +53,7 @@ export class AuthValidor {
      */
     static checkAuthValidationErrors = (req: Request, res: Response, next: NextFunction) => {
         const errors = validationResult(req);
-        console.log({errors: errors.array()});
+        // console.log({errors: errors.array()});
         if (!errors.isEmpty()) return res.status(400).json({ message: `Invalid data`, errors: errors.array() });
         next();
     }
