@@ -2,6 +2,9 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import FormErrorLabel from "./shared/components/FormErrorLabel";
 import type { RegisterForm } from "../interfaces";
 
+import { toast } from "react-toastify";
+import { AuthService } from "../config/services/AuthService";
+
 export default function RegisterView() {
   const initalValues: RegisterForm = {
     handle: "",
@@ -15,17 +18,19 @@ export default function RegisterView() {
     register,
     handleSubmit,
     watch,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<RegisterForm>({ defaultValues: initalValues });
 
   const passwordValue = watch("password");
-
   // console.log({errors});
   // console.log({touchedFields});
 
-  const onSubmit: SubmitHandler<RegisterForm> = (data) => {
-    //executed once validation rules are passed successfully
-    console.log(data);
+  const onSubmit: SubmitHandler<RegisterForm> = async (data) => {
+    const {response, success} = await AuthService.registerUser(data);
+    if(success){
+      response.map(m => toast(m))
+    }else response.map(m => toast.error(m));
+
   };
 
   return (
@@ -180,10 +185,11 @@ export default function RegisterView() {
           </div>
 
           <button
+            disabled={isSubmitting}
             type="submit"
-            className="w-full max-w-sm mx-auto block mt-10 rounded-xl  py-3 text-sm font-semibold  transition-all hover:opacity-90 active:scale-[0.99] bg-purple-400 text-white"
+            className="w-full max-w-sm mx-auto block mt-10 rounded-xl  py-3 text-sm font-semibold  transition-all hover:opacity-90 active:scale-[0.99] bg-purple-400 text-white uppercase"
           >
-            Sign Up
+            {isSubmitting ? "Signing Up..." : "Sign Up"}
           </button>
         </form>
       </div>

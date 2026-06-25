@@ -1,7 +1,8 @@
 import express, { Router } from "express";
 import { ColoredLog } from "./config/adapters/colors.adapter";
-import { IncomingMessage, ServerResponse } from "node:http";
 import { URLInformation } from "./config/middlewares/url-information.middleware";
+import cors from "cors";
+import { corsOptions } from "./config/cors/cors";
 
 interface ServerOptions {
     PORT: number;
@@ -29,6 +30,9 @@ export class Server {
 
         // Middleware function to capture request URL information
         this.app.use(URLInformation.printReqFullUrl);
+
+        //CORS
+        this.app.use(cors(corsOptions));
 
         // json-parsing middleware
         this.app.use(express.json());

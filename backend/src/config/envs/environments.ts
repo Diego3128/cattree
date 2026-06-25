@@ -6,6 +6,7 @@ config({ quiet: true }); //Load .env file into process.env
 
 export const environments = {
     MONGO_URI: get("MONGODB_CONNECTION_STRING").required().asUrlString(),
+    FRONTED_URL: get("FRONTED_URL").required().asString(),
     DB_NAME: get("DB_NAME").required().asString(),
     PORT: get("PORT").required().asPortNumber(),
     PROD: get("PROD").required().asBool(),
