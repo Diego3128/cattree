@@ -6,6 +6,8 @@ import { ColoredLog } from "../config/adapters/colors.adapter";
 import { RegisterUserDTO } from "../dtos/auth/register-user.dto";
 import { LoginUserDTO } from "../dtos/auth/login-user.dto";
 import { JWTAdapter } from "../config/adapters/jwt.adapter";
+import { UserResponseDto } from "../dtos/auth/user-response.dto";
+import { AuthenticatedRequest } from "../config/types/express";
 
 // simple controller
 export class AppHandler {
@@ -62,5 +64,10 @@ export class AppHandler {
       ColoredLog.error(error);
       return res.status(500).json({ message: "Sever error. Try again" });
     }
+  };
+
+  getUser = async (req: AuthenticatedRequest, res: Response) => {
+    const user = req.user;
+    return res.status(200).json({user});
   };
 }

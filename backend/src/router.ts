@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { AppHandler } from "./handlers";
 import { AuthValidor } from "./config/middlewares/auth-validator.middleware";
+import { Auth } from "./config/middlewares/auth.middleware";
 
 export class AppRouter {
     //main controller
@@ -27,6 +28,8 @@ export class AppRouter {
             AuthValidor.checkAuthValidationErrors,
             this.appHandler.loginUser
         );
+
+        router.get("/user", Auth.checkAuthToken, this.appHandler.getUser);
 
         return router;
         // this object is required by the main express app

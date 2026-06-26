@@ -1,0 +1,51 @@
+export default function ProfileView() {
+  return (
+    <div className="max-w-2xl rounded-2xl bg-white px-8 pb-8 border border-purple-100">
+      <div className="mb-10 text-center bg-purple-400 block mx-auto max-w-80 text-white pt-2 rounded-br-xl rounded-bl-xl">
+        <h1 className="text-3xl font-extrabold">Profile</h1>
+        <p className="mt-4 text-sm text-gray-600 font-medium rounded-tr-lg rounded-tl-lg bg-white w-10/12 mx-auto p-2 pb-0">
+          Edit your information
+        </p>
+      </div>
+
+      <form noValidate>
+        <div className="grid gap-4 sm:gap-8">
+          <div className="space-y-1">
+            <label
+              htmlFor="handle"
+              className="block text-xs font-semibold uppercase tracking-wider text-gray-600"
+            >
+              Handle
+            </label>
+            <input
+              type="text"
+              id="handle"
+              required
+              placeholder="JohnDoe"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-purple-400 focus:bg-white"
+            />
+          </div>
+
+          <div className="space-y-1">
+            <label
+              htmlFor="description"
+              className="block text-xs font-semibold uppercase tracking-wider text-gray-600"
+            >
+              Description
+            </label>
+            <textarea
+              id="description"
+              required
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-purple-400 focus:bg-white min-h-44 max-h-44"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          className="w-full max-w-sm mx-auto block mt-10 rounded-xl  py-3 text-sm font-semibold  transition-all hover:opacity-90 active:scale-[0.99] bg-purple-400 text-white uppercase"
+        >Save</button>
+      </form>
+    </div>
+  );
+}
