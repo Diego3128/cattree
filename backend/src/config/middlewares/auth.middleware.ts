@@ -32,16 +32,15 @@ export class Auth{
         //return invalid token verification error
         if (!result.success) return res.status(result.status).json(result);
     
-        const user = await User.findById(result.payload.id).select("name handle email",);
+        const user = await User.findById(result.payload.id).select("name handle email description",);
     
         //user not dound
         if (!user) {
           const error = new Error("User not found.");
           return res.status(404).json({ error: error.message });
         }
-        const formattedUser = UserResponseDto.fromModel(user);
         // return res.status(200).json({user: formattedUser});
-        (req as AuthenticatedRequest).user = formattedUser;
+        (req as AuthenticatedRequest).user = user;
         next();
       };
 }

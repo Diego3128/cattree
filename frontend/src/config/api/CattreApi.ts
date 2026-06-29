@@ -1,0 +1,24 @@
+import { isAxiosError } from "axios";
+import { axiosClient } from "./axios";
+import type { User } from "../../interfaces";
+
+export class CattreApi {
+  /**
+   * This method logs in an user & returns an object with the success status and an array of messages
+   * @param data RegisterForm
+   */
+  static getUser = async (): Promise<User> => {
+    try {
+      const { data } = await axiosClient.get(`/api/v1/user`);
+      // console.log({data});
+      //todo: check user type
+      return data.user as User;
+    } catch (error) {
+      if (isAxiosError(error)) {
+        // console.log({error});
+        throw new Error(error.response?.data.message ?? "Un expected error while fetching the user");
+      }
+      throw new Error("Un expected error while fetching the user");
+    }
+  };
+}

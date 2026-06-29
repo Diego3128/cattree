@@ -68,6 +68,33 @@ export class AppHandler {
 
   getUser = async (req: AuthenticatedRequest, res: Response) => {
     const user = req.user;
-    return res.status(200).json({user});
+    const formattedUser = UserResponseDto.fromModel(user);
+    // console.log({user, formattedUser});
+    return res.status(200).json({ user: formattedUser });
+  };
+
+  updateProfile = async (req: AuthenticatedRequest, res: Response) => {
+    try {
+      let { handle, description = "" } = req.body;
+      const handleSlug = Slug.slug(handle);
+      console.log({ handleSlug });
+
+      const handleTaken = await User.findOne({ handle: handleSlug });
+      if (handleTaken && handleTaken.email !== req.user.email) {
+        const error = new Error("Handle already taken");
+        return res.status(409).json({ message: error.message });
+      }
+      //update user
+      req.user.handle = handleSlug;
+      req.user.description = description;
+      const updatedUser = await req.user.save();
+      const formattedUser = UserResponseDto.fromModel(updatedUser);
+
+      return res.status(200).json({ user: formattedUser });
+    } catch (error) {
+      // console.log(error);
+      const err = new Error("Error updating profile information");
+      return res.status(500).json({ message: err.message });
+    }
   };
 }

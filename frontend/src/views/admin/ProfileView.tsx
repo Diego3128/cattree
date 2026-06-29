@@ -1,4 +1,28 @@
+import { useForm, type SubmitHandler } from "react-hook-form";
+import FormErrorLabel from "../shared/components/FormErrorLabel";
+import type { User, UserProfileForm } from "../../interfaces";
+import { useQueryClient } from "@tanstack/react-query";
+
 export default function ProfileView() {
+  const queryclient = useQueryClient();
+
+  const data: User = queryclient.getQueryData(["get-auth-user"])!;
+
+  const initalValues: UserProfileForm = {
+    handle: data.handle ?? "",
+    description: data.description ?? "",
+  };
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({ defaultValues: initalValues });
+
+  const handleUserProfileForm: SubmitHandler<UserProfileForm> = (data) => {
+    console.log({ data });
+  };
+
   return (
     <div className="max-w-2xl rounded-2xl bg-white px-8 pb-8 border border-purple-100">
       <div className="mb-10 text-center bg-purple-400 block mx-auto max-w-80 text-white pt-2 rounded-br-xl rounded-bl-xl">
@@ -8,7 +32,7 @@ export default function ProfileView() {
         </p>
       </div>
 
-      <form noValidate>
+      <form noValidate onSubmit={handleSubmit(handleUserProfileForm)}>
         <div className="grid gap-4 sm:gap-8">
           <div className="space-y-1">
             <label
@@ -23,7 +47,17 @@ export default function ProfileView() {
               required
               placeholder="JohnDoe"
               className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-purple-400 focus:bg-white"
+              {...register("handle", {
+                required: "The handle is required",
+                maxLength: {
+                  value: 30,
+                  message: "The handle must be less or equal to 30 characters",
+                },
+              })}
             />
+            {errors.handle?.message && (
+              <FormErrorLabel>{errors.handle?.message}</FormErrorLabel>
+            )}
           </div>
 
           <div className="space-y-1">
@@ -37,14 +71,27 @@ export default function ProfileView() {
               id="description"
               required
               className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-purple-400 focus:bg-white min-h-44 max-h-44"
+              {...register("description", {
+                required: "The description is required",
+                maxLength: {
+                  value: 300,
+                  message:
+                    "The description must be less or equal to 300 characters",
+                },
+              })}
             />
+            {errors.description?.message && (
+              <FormErrorLabel>{errors.description?.message}</FormErrorLabel>
+            )}
           </div>
         </div>
 
         <button
           type="submit"
           className="w-full max-w-sm mx-auto block mt-10 rounded-xl  py-3 text-sm font-semibold  transition-all hover:opacity-90 active:scale-[0.99] bg-purple-400 text-white uppercase"
-        >Save</button>
+        >
+          Save
+        </button>
       </form>
     </div>
   );

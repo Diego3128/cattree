@@ -3,8 +3,7 @@ import type { RegisterForm, LoginForm } from "../../interfaces";
 import { axiosClient } from "../api/axios";
 
 export class AuthService {
-
-  static JWT_KEY = 'AUTH_TOKEN';
+  static JWT_KEY = "AUTH_TOKEN";
 
   /**
    * This method registers an user & returns an object with the success status and an array of messages
@@ -42,7 +41,7 @@ export class AuthService {
     }
   };
 
-    /**
+  /**
    * This method logs in an user & returns an object with the success status and an array of messages
    * @param data RegisterForm
    */
@@ -82,7 +81,11 @@ export class AuthService {
     }
   };
 
-  static saveTokenLocally = (token: string)=> {
+  static saveTokenLocally = (token: string) => {
     window.localStorage.setItem(AuthService.JWT_KEY, token);
-  }
+  };
+
+  static getToken = () => {
+    return window.localStorage.getItem(AuthService.JWT_KEY);
+  };
 }

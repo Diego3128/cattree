@@ -1,24 +1,21 @@
-import { Outlet } from "react-router-dom";
-import AppNavBar from "./components/AppNavBar";
-import NavigationTabs from "../components/NavigationTabs";
+import { Navigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { CattreApi } from "../config/api/CattreApi";
+import { Loader } from "../components/Loader";
+import UserTree from "../components/UserTree";
 
 export default function AppLayout() {
-  return (
-    <div className="bg-gray-50 text-gray-800">
-      <AppNavBar />
+  const { data, error, isLoading, isSuccess, isError } = useQuery({
+    queryKey: ["get-auth-user"],
+    queryFn: CattreApi.getUser,
+    retry: 1,
+    refetchOnWindowFocus: false,
+  });
 
-      <div className="mt-10 py-3 max-w-6xl mx-auto px-3">
-        <NavigationTabs />
+  console.log({data, error: error?.message, isError, isSuccess, isLoading});
 
-        <div className="grid md:grid-cols-2 md:gap-3  min-h-[80dvh] max-h-[80dvh] l">
-          <div>
-            <Outlet />
-          </div>
-          <div>
-            <h2>Vistit my profile</h2>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+  if (isLoading) return <Loader text="Validating session..."/>;
+  if (isError) return <Navigate to={"/auth/login"}></Navigate>;
+
+  if(data) return (<UserTree user={data} />);
 }

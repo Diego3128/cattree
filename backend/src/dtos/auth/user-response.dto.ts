@@ -3,6 +3,7 @@ export interface UserResponse {
   name: string;
   handle: string;
   email: string;
+  description: string;
 }
 
 export class UserResponseDto {
@@ -12,6 +13,7 @@ export class UserResponseDto {
       name: user.name,
       handle: user.handle,
       email: user.email,
+      description: user.description ?? "",
     };
   }
 }
