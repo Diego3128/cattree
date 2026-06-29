@@ -1,6 +1,7 @@
 import { isAxiosError } from "axios";
 import { axiosClient } from "./axios";
-import type { User } from "../../interfaces";
+import type { User, UserProfileForm } from "../../interfaces";
+import { data } from "react-router-dom";
 
 export class CattreApi {
   /**
@@ -16,9 +17,36 @@ export class CattreApi {
     } catch (error) {
       if (isAxiosError(error)) {
         // console.log({error});
-        throw new Error(error.response?.data.message ?? "Un expected error while fetching the user");
+        throw new Error(
+          error.response?.data.message ??
+            "Un expected error while fetching the user",
+        );
       }
       throw new Error("Un expected error while fetching the user");
+    }
+  };
+
+  static updateUserProfile = async (
+    info: UserProfileForm,
+  ): Promise<User> => {
+    try {
+      const { data } = await axiosClient.patch(`/api/v1/user`, info);
+      //todo: check user type
+      return  data.user as User;
+    } catch (error) {
+      if (isAxiosError(error)) {
+        // console.log({ error });
+        throw new Error(
+          error.response?.data.message ??
+            "Un expected error while updating user profile",
+        );
+        // return { success: false, message: err.message };
+      }
+      throw new Error( "Un expected error while updating user profile");
+      // return {
+      //   success: false,
+      //   message: "Un expected error while updating user profile",
+      // };
     }
   };
 }

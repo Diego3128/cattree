@@ -1,12 +1,27 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import FormErrorLabel from "../shared/components/FormErrorLabel";
 import type { User, UserProfileForm } from "../../interfaces";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { CattreApi } from "../../config/api/CattreApi";
+import { toast } from "react-toastify";
 
 export default function ProfileView() {
   const queryclient = useQueryClient();
 
   const data: User = queryclient.getQueryData(["get-auth-user"])!;
+
+  const updateProfileMutation = useMutation({
+    mutationFn: CattreApi.updateUserProfile,
+    onError: (err) => {
+      toast.error(err.message ?? "Error updating the profile")
+    },
+    onSuccess: (data) => {
+      // console.log({ data });
+      toast.success("Profile updated successfully");
+      //delete cache data and refetch
+      queryclient.invalidateQueries({queryKey: ["get-auth-user"]})
+    },
+  });
 
   const initalValues: UserProfileForm = {
     handle: data.handle ?? "",
@@ -16,11 +31,11 @@ export default function ProfileView() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({ defaultValues: initalValues });
 
-  const handleUserProfileForm: SubmitHandler<UserProfileForm> = (data) => {
-    console.log({ data });
+  const handleUserProfileForm: SubmitHandler<UserProfileForm> = async (data) => {
+    await updateProfileMutation.mutateAsync(data);
   };
 
   return (
@@ -87,6 +102,7 @@ export default function ProfileView() {
         </div>
 
         <button
+          disabled={isSubmitting}
           type="submit"
           className="w-full max-w-sm mx-auto block mt-10 rounded-xl  py-3 text-sm font-semibold  transition-all hover:opacity-90 active:scale-[0.99] bg-purple-400 text-white uppercase"
         >

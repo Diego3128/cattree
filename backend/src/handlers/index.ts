@@ -77,7 +77,7 @@ export class AppHandler {
     try {
       let { handle, description = "" } = req.body;
       const handleSlug = Slug.slug(handle);
-      console.log({ handleSlug });
+      // console.log({ handleSlug });
 
       const handleTaken = await User.findOne({ handle: handleSlug });
       if (handleTaken && handleTaken.email !== req.user.email) {

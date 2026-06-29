@@ -1,6 +1,5 @@
 import { Outlet } from "react-router-dom";
 import AuthNavbar from "./components/AuthNavbar";
-import { Bounce, ToastContainer } from "react-toastify";
 
 export default function AuthLayout() {
   return (
@@ -11,19 +10,6 @@ export default function AuthLayout() {
           <Outlet />
         </div>
       </div>
-      <ToastContainer
-        position="top-right"
-        autoClose={5000}
-        hideProgressBar
-        newestOnTop
-        closeOnClick={false}
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
-        transition={Bounce}
-      />
     </>
   );
 }
