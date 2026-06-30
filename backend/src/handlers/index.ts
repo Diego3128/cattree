@@ -8,6 +8,9 @@ import { LoginUserDTO } from "../dtos/auth/login-user.dto";
 import { JWTAdapter } from "../config/adapters/jwt.adapter";
 import { UserResponseDto } from "../dtos/auth/user-response.dto";
 import { AuthenticatedRequest } from "../config/types/express";
+import { formidable } from "formidable";
+import cloudinary from "../config/plugins/cloudinary";
+import { UUID } from "../config/adapters/uuid.adapter";
 
 // simple controller
 export class AppHandler {
@@ -94,6 +97,66 @@ export class AppHandler {
     } catch (error) {
       // console.log(error);
       const err = new Error("Error updating profile information");
+      return res.status(500).json({ message: err.message });
+    }
+  };
+
+  uploadProfilePic = (req: AuthenticatedRequest, res: Response) => {
+    const user = req.user;
+    try {
+      const form = formidable({ multiples: false });
+
+      form.parse(req, (err, fields, files) => {
+        if (err) {
+          return res.status(400).json({ message: "Error parsing form data." });
+        }
+
+        const imgFile = files.image?.at(0) ?? null;
+
+        if (!imgFile)
+          return res.status(400).json({ message: "No image attached" });
+
+        const mimeType = imgFile.mimetype;
+
+        if (mimeType.split("/").at(0) !== "image") {
+          return res
+            .status(400)
+            .json({ message: "The file needs to be an image" });
+        }
+
+        const imgFilePath = imgFile.filepath;
+
+        // upload using clodinary
+        cloudinary.uploader.upload(
+          imgFilePath,
+          { filename_override: UUID.generateUUID(), use_filename: true },
+          async (clodErr, result) => {
+            // console.log({ err, result });
+            if (clodErr) {
+              return res
+                .status(500)
+                .json({ message: "Error saving the image in the server" });
+            }
+
+            if (result) {
+              //attach to the active user
+              user.image = result.secure_url;
+              await user.save();
+
+              return res.status(200).json({
+                message: "Image saved in the server",
+                link: result.secure_url,
+              });
+            }
+
+            return res.status(500).json({ message: "An unexpected error ocurred while saving the image in the server" });
+          },
+        );
+      });
+
+      // return res.json("upload image");
+    } catch (error) {
+      const err = new Error("Error uploading profile picture");
       return res.status(500).json({ message: err.message });
     }
   };

@@ -7,6 +7,7 @@ export interface IUser extends Document {
   password: string;
   handle: string;
   description: string;
+  image: string;
 }
 
 // Define schema shape and validators
@@ -40,8 +41,12 @@ const userSchema = new Schema({
   description: {
     type: String,
     required: false,
-    default: '',
+    default: "",
     maxLength: [300, "Description should be equal or less than 300 characters"],
+  },
+  image: {
+    type: String,
+    required: false,
   },
 });
 

@@ -11,6 +11,10 @@ export const environments = {
     DB_NAME: get("DB_NAME").required().asString(),
     PORT: get("PORT").required().asPortNumber(),
     PROD: get("PROD").required().asBool(),
+    CLOUDINARY_CLOUD_NAME: get("CLOUDINARY_CLOUD_NAME").required().asString(),
+    CLOUDINARY_API_KEY: get("CLOUDINARY_API_KEY").required().asString(),
+    CLOUDINARY_API_SECRET: get("CLOUDINARY_API_SECRET").required().asString(),
+
 };
 if (!environments.PROD) {
     ColoredLog.info(JSON.stringify(environments));

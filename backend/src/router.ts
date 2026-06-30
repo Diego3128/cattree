@@ -5,42 +5,48 @@ import { Auth } from "./config/middlewares/auth.middleware";
 import { UserProfileValidator } from "./config/middlewares/user-profile-validator.middleware";
 
 export class AppRouter {
-    //main controller
-    private appHandler = new AppHandler();
+  //main controller
+  private appHandler = new AppHandler();
 
-    get routes() {
-        // set up object with routes
-        const router = Router();
+  get routes() {
+    // set up object with routes
+    const router = Router();
 
-        router.get("/", (req, res) => {
-            return res.json("home /")
-        });
+    router.get("/", (req, res) => {
+      return res.json("home /");
+    });
 
-        router.post(
-            "/auth/register",
-            AuthValidor.registerValidationRules,
-            AuthValidor.checkAuthValidationErrors,
-            this.appHandler.registerNewUser
-        );
+    router.post(
+      "/auth/register",
+      AuthValidor.registerValidationRules,
+      AuthValidor.checkAuthValidationErrors,
+      this.appHandler.registerNewUser,
+    );
 
-        router.post(
-            "/auth/login",
-            AuthValidor.loginValidationRules,
-            AuthValidor.checkAuthValidationErrors,
-            this.appHandler.loginUser
-        );
+    router.post(
+      "/auth/login",
+      AuthValidor.loginValidationRules,
+      AuthValidor.checkAuthValidationErrors,
+      this.appHandler.loginUser,
+    );
 
-        router.get("/user", Auth.checkAuthToken, this.appHandler.getUser);
+    router.get("/user", Auth.checkAuthToken, this.appHandler.getUser);
 
-        router.patch(
-            "/user", 
-            Auth.checkAuthToken,
-            UserProfileValidator.updateProfileInfoRules,
-            UserProfileValidator.checkValidationErrors,
-            this.appHandler.updateProfile
-        );
+    router.patch(
+      "/user",
+      Auth.checkAuthToken,
+      UserProfileValidator.updateProfileInfoRules,
+      UserProfileValidator.checkValidationErrors,
+      this.appHandler.updateProfile,
+    );
 
-        return router;
-        // this object is required by the main express app
-    }
+    router.post(
+      "/user/image",
+      Auth.checkAuthToken,
+      this.appHandler.uploadProfilePic,
+    );
+
+    return router;
+    // this object is required by the main express app
+  }
 }
