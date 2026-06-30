@@ -4,6 +4,7 @@ export interface User {
     email: string;
     handle: string;
     description: string;
+    image: string;
 };
 
 export type RegisterForm =  Pick<User,'name' | 'email' | 'handle'> & {

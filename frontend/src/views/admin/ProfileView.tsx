@@ -4,6 +4,7 @@ import type { User, UserProfileForm } from "../../interfaces";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CattreApi } from "../../config/api/CattreApi";
 import { toast } from "react-toastify";
+import type { ChangeEvent } from "react";
 
 export default function ProfileView() {
   const queryclient = useQueryClient();
@@ -13,15 +14,46 @@ export default function ProfileView() {
   const updateProfileMutation = useMutation({
     mutationFn: CattreApi.updateUserProfile,
     onError: (err) => {
-      toast.error(err.message ?? "Error updating the profile")
+      toast.error(err.message ?? "Error updating the profile");
     },
     onSuccess: (data) => {
-      // console.log({ data });
+      console.log({ data });
       toast.success("Profile updated successfully");
       //delete cache data and refetch
-      queryclient.invalidateQueries({queryKey: ["get-auth-user"]})
+      queryclient.invalidateQueries({ queryKey: ["get-auth-user"] });
     },
   });
+
+  const updateImageMutation = useMutation({
+    mutationFn: CattreApi.uploadImage,
+    onError: (err) => {
+      const message =
+        err.message ?? "The image could no be uploaded to the server";
+      toast.error(message);
+    },
+    onSuccess: (data) => {
+      const message = data.message ?? "The image was updated";
+      toast.info(message);
+      // queryclient.invalidateQueries({ queryKey: ["get-auth-user"] });
+      //optimistic updates
+      queryclient.setQueryData(["get-auth-user"], (prevData: User) => {
+        // console.log({ prevData });
+        return { ...prevData, image: data.link };
+      });
+    },
+  });
+
+  const onImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.item(0);
+    // console.log(file);
+    if (!file) return;
+    if (file.type.split("/").at(0) !== "image") {
+      toast.error("The file should be an image");
+      return;
+    }
+    toast("Uploading new image...", { autoClose: 1000 });
+    await updateImageMutation.mutateAsync(file);
+  };
 
   const initalValues: UserProfileForm = {
     handle: data.handle ?? "",
@@ -34,7 +66,9 @@ export default function ProfileView() {
     formState: { errors, isSubmitting },
   } = useForm({ defaultValues: initalValues });
 
-  const handleUserProfileForm: SubmitHandler<UserProfileForm> = async (data) => {
+  const handleUserProfileForm: SubmitHandler<UserProfileForm> = async (
+    data,
+  ) => {
     await updateProfileMutation.mutateAsync(data);
   };
 
@@ -98,6 +132,21 @@ export default function ProfileView() {
             {errors.description?.message && (
               <FormErrorLabel>{errors.description?.message}</FormErrorLabel>
             )}
+          </div>
+
+          <div className="space-y-1">
+            <label
+              htmlFor="image"
+              className="block text-xs font-semibold uppercase tracking-wider text-gray-600"
+            >
+              Handle
+            </label>
+            <input
+              type="file"
+              id="image"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-purple-400 focus:bg-white"
+              onChange={onImageChange}
+            />
           </div>
         </div>
 

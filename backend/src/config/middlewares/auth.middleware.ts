@@ -32,7 +32,7 @@ export class Auth{
         //return invalid token verification error
         if (!result.success) return res.status(result.status).json(result);
     
-        const user = await User.findById(result.payload.id).select("name handle email description",);
+        const user = await User.findById(result.payload.id);
     
         //user not dound
         if (!user) {

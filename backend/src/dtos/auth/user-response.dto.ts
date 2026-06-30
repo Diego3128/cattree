@@ -4,6 +4,7 @@ export interface UserResponse {
   handle: string;
   email: string;
   description: string;
+  image: string;
 }
 
 export class UserResponseDto {
@@ -14,6 +15,7 @@ export class UserResponseDto {
       handle: user.handle,
       email: user.email,
       description: user.description ?? "",
+      image: user.image ?? "",
     };
   }
 }
