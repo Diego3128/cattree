@@ -1,3 +1,7 @@
 @import "tailwindcss";
 
 @plugin "@tailwindcss/forms";
+
+input:focus {
+  outline: none;
+}

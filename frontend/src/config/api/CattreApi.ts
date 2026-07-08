@@ -1,7 +1,6 @@
 import { isAxiosError } from "axios";
 import { axiosClient } from "./axios";
-import type { User, UserProfileForm } from "../../interfaces";
-import { data } from "react-router-dom";
+import type { User } from "../../interfaces";
 
 export class CattreApi {
   /**
@@ -26,7 +25,7 @@ export class CattreApi {
     }
   };
 
-  static updateUserProfile = async (info: UserProfileForm): Promise<User> => {
+  static updateUserProfile = async (info: User): Promise<User> => {
     try {
       const { data } = await axiosClient.patch(`/api/v1/user`, info);
       //todo: check user type
