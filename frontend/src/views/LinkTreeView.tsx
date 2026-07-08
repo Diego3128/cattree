@@ -2,7 +2,7 @@ import { useEffect, useState, type ChangeEvent } from "react";
 import { basicSocials } from "../data/basic-socials";
 import type { CattreeLink, SocialLink, User } from "../interfaces";
 import CattreeInput from "../components/CattreeInput";
-import { validateURL } from "../helpers";
+import { getFormattedLinksFromString, validateURL } from "../helpers";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CattreApi } from "../config/api/CattreApi";
 import { toast } from "react-toastify";
@@ -31,14 +31,8 @@ export default function LinkTreeView() {
 
   /** Updates the socialLinks state taking a 'links' string (must be a valid CattreeLink array) */
   const setUserSocialLinks = (links: string) => {
-    const userLinks: SocialLink[] = JSON.parse(links);
-    if (
-      Array.isArray(userLinks) &&
-      userLinks.length > 0 &&
-      typeof userLinks[0].name === "string" &&
-      typeof userLinks[0].url === "string" &&
-      typeof userLinks[0].enabled === "boolean"
-    ) {
+    const userLinks: CattreeLink[] = getFormattedLinksFromString(links);
+    if (Array.isArray(userLinks) && userLinks.length > 0) {
       //map with socialLinks state
       const updatedData = socialLinks.map((sl) => {
         const existingLink = userLinks.find((ul) => ul.name === sl.name);
@@ -60,7 +54,13 @@ export default function LinkTreeView() {
     const targetName = e.target.name ?? "";
     const value = e.target.value ?? "";
     const updatedLinks = socialLinks.map((sl) =>
-      sl.name === targetName ? { ...sl, url: value } : sl,
+      sl.name === targetName
+        ? {
+            ...sl,
+            url: value,
+            enabled: !validateURL(value) ? false : sl.enabled, //if invalide set as false, otherwise keep prev value
+          }
+        : sl,
     );
     setSocialLinks(updatedLinks);
     setUserObjectLinks(updatedLinks);
@@ -70,7 +70,7 @@ export default function LinkTreeView() {
     const updatedLinks = socialLinks.map((sl) =>
       sl.name === name && validateURL(sl.url)
         ? { ...sl, enabled: !sl.enabled }
-        : { ...sl, enabled: false },
+        : sl,
     );
 
     setSocialLinks(updatedLinks);
@@ -78,6 +78,7 @@ export default function LinkTreeView() {
   };
 
   const setUserObjectLinks = (links: CattreeLink[]) => {
+    console.log("update get-auth-user");
     //validate if links should be enable
     const newLinks = links.map((link) =>
       validateURL(link.url) ? link : { ...link, enabled: false },
