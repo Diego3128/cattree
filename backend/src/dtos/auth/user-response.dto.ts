@@ -5,6 +5,7 @@ export interface UserResponse {
   email: string;
   description: string;
   image: string;
+  links: string;
 }
 
 export class UserResponseDto {
@@ -16,6 +17,7 @@ export class UserResponseDto {
       email: user.email,
       description: user.description ?? "",
       image: user.image ?? "",
+      links: user.links ?? "[]",
     };
   }
 }

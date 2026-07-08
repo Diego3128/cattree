@@ -78,7 +78,11 @@ export class AppHandler {
 
   updateProfile = async (req: AuthenticatedRequest, res: Response) => {
     try {
-      let { handle, description = "" } = req.body;
+      let {
+        handle,
+        description = "",
+        links,
+      }: { handle: string; description: string; links: string } = req.body;
       const handleSlug = Slug.slug(handle);
       // console.log({ handleSlug });
 
@@ -90,6 +94,7 @@ export class AppHandler {
       //update user
       req.user.handle = handleSlug;
       req.user.description = description;
+      req.user.links = links; // "links" is already an stringified array
       const updatedUser = await req.user.save();
       const formattedUser = UserResponseDto.fromModel(updatedUser);
 
@@ -149,7 +154,12 @@ export class AppHandler {
               });
             }
 
-            return res.status(500).json({ message: "An unexpected error ocurred while saving the image in the server" });
+            return res
+              .status(500)
+              .json({
+                message:
+                  "An unexpected error ocurred while saving the image in the server",
+              });
           },
         );
       });

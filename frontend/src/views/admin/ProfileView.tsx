@@ -67,9 +67,11 @@ export default function ProfileView() {
   } = useForm({ defaultValues: initalValues });
 
   const handleUserProfileForm: SubmitHandler<UserProfileForm> = async (
-    data,
+    formData,
   ) => {
-    await updateProfileMutation.mutateAsync(data);
+    //create user object with new values for handle & description taken from the form
+    const userObject: User = {...data, description: formData.description, handle: formData.handle};
+    await updateProfileMutation.mutateAsync(userObject);
   };
 
   return (

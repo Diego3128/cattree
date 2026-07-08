@@ -8,6 +8,7 @@ export interface IUser extends Document {
   handle: string;
   description: string;
   image: string;
+  links: string; //links as a string like: '['link-1.com', 'link-2.com'...]'
 }
 
 // Define schema shape and validators
@@ -47,6 +48,10 @@ const userSchema = new Schema({
   image: {
     type: String,
     required: false,
+  },
+  links: {
+    type: String,
+    default: "[]"
   },
 });
 
