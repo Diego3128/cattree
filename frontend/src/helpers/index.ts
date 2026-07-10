@@ -7,17 +7,40 @@ export const validateURL = (url: string): boolean => {
 };
 
 export const getFormattedLinksFromString = (links: string): CattreeLink[] => {
-  const userLinks: CattreeLink[] = JSON.parse(links);
-  if (
-    Array.isArray(userLinks) &&
-    userLinks.length > 0 &&
-    typeof userLinks[0].name === "string" &&
-    typeof userLinks[0].url === "string" &&
-    typeof userLinks[0].enabled === "boolean"
-  ) {
-    console.log("todo: add & validate id attribute");
-    return userLinks;
-  } else {
+  try {
+    const userLinks: CattreeLink[] = JSON.parse(links);
+    if (
+      Array.isArray(userLinks) &&
+      userLinks.length > 0 &&
+      typeof userLinks[0].name === "string" &&
+      typeof userLinks[0].url === "string" &&
+      typeof userLinks[0].enabled === "boolean"
+    ) {
+      return userLinks;
+    } else {
+      return [];
+    }
+  } catch (error) {
+    return [];
+  }
+};
+
+export const getUserSocialLinksFromString = (links: string): SocialLink[] => {
+  try {
+    const userLinks: SocialLink[] = JSON.parse(links);
+    if (
+      Array.isArray(userLinks) &&
+      userLinks.length > 0 &&
+      typeof userLinks[0].id === "number" &&
+      typeof userLinks[0].name === "string" &&
+      typeof userLinks[0].url === "string" &&
+      typeof userLinks[0].enabled === "boolean"
+    ) {
+      return userLinks;
+    } else {
+      return [];
+    }
+  } catch (error) {
     return [];
   }
 };

@@ -8,7 +8,7 @@ interface JWTPayload {
 
 export class JWTAdapter {
   static generateJWT = (payload: JWTPayload) => {
-    return jwt.sign(payload, environments.JWT_SECRET, { expiresIn: "15min" });
+    return jwt.sign(payload, environments.JWT_SECRET, { expiresIn: "1d" });
   };
 
   static verifyJWT = (

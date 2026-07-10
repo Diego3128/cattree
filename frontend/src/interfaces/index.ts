@@ -21,7 +21,7 @@ export type UserProfileForm = Pick<User, "handle" | "description">;
 
 /** Database object type */
 export type SocialLink = {
-  id: string;
+  id: number;
   name: string;
   url: string;
   enabled: boolean;
