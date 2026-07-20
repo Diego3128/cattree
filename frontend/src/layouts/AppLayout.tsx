@@ -5,6 +5,7 @@ import { Loader } from "../components/Loader";
 import UserTree from "../components/UserTree";
 
 export default function AppLayout() {
+  // REACTIVE QUERY HOOK TO FETCH THE AUTHENTICATED USER DATA
   const { data, error, isLoading, isSuccess, isError } = useQuery({
     queryKey: ["get-auth-user"],
     queryFn: CattreApi.getUser,
@@ -17,5 +18,6 @@ export default function AppLayout() {
   if (isLoading) return <Loader text="Validating session..."/>;
   if (isError) return <Navigate to={"/auth/login"}></Navigate>;
 
+  //when data changes the UserTree component will re-render
   if(data) return (<UserTree user={data} />);
 }

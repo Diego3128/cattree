@@ -33,18 +33,18 @@ export default function LinkTreeView() {
     },
   });
 
+    /** Updates user profile with empty array */
   const resetUserSocialLinks = async () => {
     console.log("resetting links");
-    //update user profile with empty array
-    const user: User = queryclient.getQueryData(["get-auth-user"])!;
+    const user: User = queryclient.getQueryData(["get-auth-user"])!; //get latest user object
     await updateProfileMutation.mutateAsync({
       ...user,
-      links: JSON.stringify([]),
+      links: JSON.stringify([]), //empty links array
     });
-    queryclient.invalidateQueries({ queryKey: ["get-auth-user"] });
+    queryclient.invalidateQueries({ queryKey: ["get-auth-user"] }); // re-validate user query
   };
 
-  /** Updates the socialLinks state taking a 'links' string (must be a valid CattreeLink array) */
+  /** Updates the local cattreeLinks state taking a 'links' string (must be a valid CattreeLink array) */
   const setUserSocialLinks = (links: string) => {
     // console.log({links});
     try {
@@ -54,10 +54,10 @@ export default function LinkTreeView() {
       if (!Array.isArray(userLinks) || !Array.isArray(rawLink)) throw new Error("Invalid user links");
 
       if (userLinks.length > 0) {
-        //map socialLinks to cattreeLinks state
-        const updatedData = cattreeLinks.map((sl) => {
-          const existingLink = userLinks.find((ul) => ul.name === sl.name);
-          return existingLink ? existingLink : sl;
+        //map user socialLinks to cattreeLinks state
+        const updatedData = cattreeLinks.map((cattlink) => {
+          const existingLink = userLinks.find((ul) => ul.name === cattlink.name);
+          return existingLink ? existingLink : cattlink;
         });
         setCattreeLinks(updatedData);
       }
@@ -75,14 +75,14 @@ export default function LinkTreeView() {
   const onUrlChange = (e: ChangeEvent<HTMLInputElement>) => {
     const targetName = e.target.name ?? "";
     const value = e.target.value ?? "";
-    const updatedSocialLinks = cattreeLinks.map((sl) =>
-      sl.name === targetName
+    const updatedSocialLinks = cattreeLinks.map((cattLink) =>
+      cattLink.name === targetName
         ? {
-            ...sl,
+            ...cattLink,
             url: value,
-            enabled: !validateURL(value) ? false : sl.enabled, //if invalid set as false, otherwise keep prev value
+            enabled: !validateURL(value) ? false : cattLink.enabled, //if invalid set as false, otherwise keep prev value
           }
-        : sl,
+        : cattLink,
     );
 
     setCattreeLinks(updatedSocialLinks);
@@ -90,38 +90,37 @@ export default function LinkTreeView() {
   };
 
   const onEnableChange = (name: string) => {
-    const updatedSocialLinks = cattreeLinks.map((sl) =>
-      sl.name === name && validateURL(sl.url)
-        ? { ...sl, enabled: !sl.enabled }
-        : sl,
+    const updatedSocialLinks = cattreeLinks.map((cattLink) =>
+      cattLink.name === name && validateURL(cattLink.url)
+        ? { ...cattLink, enabled: !cattLink.enabled }
+        : cattLink,
     );
 
-    // generateNumericId(name);
     setCattreeLinks(updatedSocialLinks);
     setUserObjectLinks(updatedSocialLinks, name);
   };
 
-  /** Set new SocialLink[] to the user.links attribute in cache. This object will be taken later for the update */
+  /** Sets the new SocialLink[] array to the user.links attribute in cache. This object will be taken later for the update */
   const setUserObjectLinks = (
     newCattreLinks: CattreeLink[],
-    newSocialName: string,
+    newSocialLinkName: string,
   ) => {
     // 1. Get current user social links
     const currentUserLinks: SocialLink[] = getUserSocialLinksFromString(
       (queryclient.getQueryData(["get-auth-user"])! as User).links,
     );
 
-    // 2. Find the target link from the most recent cattreeLinks state payload
+    // 2. Find the target cattreelink from the most recent cattreeLinks state payload (the paramter newCattreLinks)
     const newLink: CattreeLink | undefined = newCattreLinks.find(
-      (link) => link.name === newSocialName,
+      (link) => link.name === newSocialLinkName,
     );
     if (!newLink) return;
     if (!validateURL(newLink.url)) return; //ignore if url is not valid
 
     // 3. Calculate the greatest enabled ID currently in the list
-    // If a link is being disabled, we exclude it from the "current maximum" calculation
+    // If a link is being disabled, it is excluded from the "current maximum" calculation
     const enabledLinksExcludingCurrent = currentUserLinks.filter(
-      (link) => link.enabled && link.name !== newSocialName,
+      (link) => link.enabled && link.name !== newSocialLinkName,
     );
 
     const maxId =
@@ -142,21 +141,19 @@ export default function LinkTreeView() {
     // 5. Merge/Upsert the link into the existing list without disturbing other links' IDs
     let finalSocialLinks: SocialLink[] = [];
     const linkExists = currentUserLinks.some(
-      (link) => link.name === newSocialName,
+      (link) => link.name === newSocialLinkName,
     );
 
     if (linkExists) {
-      finalSocialLinks = currentUserLinks.map((sLink) =>
-        sLink.name === newSocialName ? finalSocialLink : sLink,
+      finalSocialLinks = currentUserLinks.map((userLink) =>
+        userLink.name === newSocialLinkName ? finalSocialLink : userLink,
       );
     } else {
       finalSocialLinks = [...currentUserLinks, finalSocialLink];
     }
 
     // 6. Final validation: Filter out invalid URLs
-    const filteredLinks = finalSocialLinks.filter((link) =>
-      validateURL(link.url),
-    );
+    const filteredLinks = finalSocialLinks.filter(link => validateURL(link.url));
 
     // 7. Re-arrange link ids
     //take links with id 0
@@ -165,7 +162,7 @@ export default function LinkTreeView() {
     const enabledArrangedLinks = filteredLinks
       .filter((link) => link.enabled) //take enabled links,
       .sort((a, b) => a.id - b.id) // arrange them asc
-      .map((link, i) => ({ ...link, id: i + 1 })); // arrange their ids in asc order, 1.2.3.4...
+      .map((link, i) => ({ ...link, id: i + 1 })); // arrange their in numeric order, 1.2.3.4...
 
     const newSocialLinks = [...disabledLinks, ...enabledArrangedLinks];
 
