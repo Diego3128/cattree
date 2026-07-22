@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
-import type { User } from "../interfaces";
-import { getFormattedLinksFromString, validateURL } from "../helpers";
+import type {  User } from "../interfaces";
+import { getUserSocialLinksFromString } from "../helpers";
 import UserLinkList from "./UserLinkList";
 
 interface Props {
@@ -8,16 +7,8 @@ interface Props {
 }
 
 export default function UserProfileCard({ user }: Props) {
-  const [links, setLinks] = useState(getFormattedLinksFromString(user.links));
+  const allLinks = getUserSocialLinksFromString(user.links);
 
-  const displayedLinks = links.filter(
-    (link) => validateURL(link.url) && link.enabled,
-  );
-
-  useEffect(() => {
-    //update links when user state changes
-    setLinks(getFormattedLinksFromString(user.links));
-  }, [user]);
 
   return (
     <div className="bg-white shadow-xl border border-purple-100 shadow-gray-200 min-h-96 rounded-sm space-y-2.5 ">
@@ -52,7 +43,7 @@ export default function UserProfileCard({ user }: Props) {
         <h2 className="w-fit p-2 mb-2 bg-purple-400 pr-6 rounded-tr-lg rounded-br-lg text-white font-medium capitalize">
           My socials
         </h2>
-        <UserLinkList links={displayedLinks} />
+        <UserLinkList allLinks={allLinks} />
       </div>
     </div>
   );

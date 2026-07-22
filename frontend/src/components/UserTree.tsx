@@ -5,6 +5,7 @@ import { Outlet } from "react-router-dom";
 import UserProfileCard from "./UserProfileCard";
 
 export default function UserTree({ user }: { user: User }) {
+  //When user changes, the component will be re-rendered. user comes from the AppLayout component, which fetches the authenticated user data using the useQuery hook.
   return (
     <div className="bg-gray-50 text-gray-800">
       <AppNavBar />
@@ -18,7 +19,6 @@ export default function UserTree({ user }: { user: User }) {
           </div>
 
           <div>
-            {/* todo: create profile card component */}
             <UserProfileCard user={user} />
           </div>
         </div>

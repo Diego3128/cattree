@@ -20,6 +20,7 @@ export default function ProfileView() {
       console.log({ data });
       toast.success("Profile updated successfully");
       //delete cache data and refetch
+      console.log("invalidate queries");
       queryclient.invalidateQueries({ queryKey: ["get-auth-user"] });
     },
   });

@@ -1,30 +1,69 @@
-import type { CattreeLink } from "../interfaces";
+import { useEffect, useState } from "react";
+import type { SocialLink, User } from "../interfaces";
+import SocialLinkItem from "./SocialLinkItem";
+import { DndContext, type DragEndEvent, closestCenter } from "@dnd-kit/core";
+import {
+  SortableContext,
+  verticalListSortingStrategy,
+  arrayMove,
+} from "@dnd-kit/sortable";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface Props {
-  links: CattreeLink[];
+  allLinks: SocialLink[];
 }
-export default function UserLinkList({ links }: Props) {
+export default function UserLinkList({ allLinks }: Props) {
+  const [enabledLinks, setEnabledLinks] = useState(allLinks.filter(Link => Link.enabled));
+
+  useEffect(() => {
+    setEnabledLinks(allLinks.filter(Link => Link.enabled));
+  }, [allLinks]);
+
+  // console.log({ enabledLinks, allLinks });
+
+  const queryClient = useQueryClient();
+
+  const handleDragEnd = (e: DragEndEvent) => {
+    //active.id: drag start position (where the drag started)
+    //over.id: drop end position (where the drag finished)
+    const { active, over } = e;
+    if (over && over.id) {
+      const currentLinkIndex = enabledLinks.findIndex((link) => link.id === active.id);
+      const targetLinkIndex = enabledLinks.findIndex((link) => link.id === over.id,);
+
+      //order enabledLinks array, move element from currentLinkIndex to targetLinkIndex
+      const orderedLinks = arrayMove(enabledLinks, currentLinkIndex, targetLinkIndex)
+      .map(((link, i) => ({...link, id: i + 1})));// Arrange ids in order
+
+      //get disabled links
+      const disabledLinks = allLinks.filter(link => !link.enabled);
+
+      const finalLinks = [...disabledLinks, ...orderedLinks];
+      //update user object in cache while keeping disabled links
+      queryClient.setQueryData(["get-auth-user"], (prevData: User)=> {
+        return {
+          ...prevData,
+          links: JSON.stringify(finalLinks)
+        }
+
+      }) ;
+      // console.log({activeId: active.id, overId: over.id, currentLinkIndex, targetLinkIndex, finalLinks});
+      setEnabledLinks(orderedLinks); //optional, when setting the query data for get-auth-user the component will re-render the new values. But keeping it makes the component smoother
+    }
+  };
+
   return (
-    <ul className="p-2 flex flex-wrap gap-1 justify-around items-center">
-      {links.map((link) => (
-        <li className="group w-5/12" key={link.name}>
-          <a
-            href={link.url}
-            target="_blank"
-            className="flex items-center gap-2 p-2 border border-gray-200 rounded-lg group-hover:border-purple-400 group-active:border-purple-400"
-          >
-            <div
-              className="size-9"
-              style={{
-                backgroundImage: `url(/assets/social/icon_${link.name}.svg)`,
-              }}
-            ></div>
-            <span className="capitalize font-medium text-gray-600 group-hover:text-purple-500 group-active:text-purple-500">
-              {link.name}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+      <ul className="p-2 py-4 flex flex-col gap-3 overflow-hidden">
+        <SortableContext
+          items={enabledLinks}
+          strategy={verticalListSortingStrategy}
+        >
+          {enabledLinks.map((enabledLink) => (
+            <SocialLinkItem key={enabledLink.name} link={enabledLink} />
+          ))}
+        </SortableContext>
+      </ul>
+    </DndContext>
   );
 }
