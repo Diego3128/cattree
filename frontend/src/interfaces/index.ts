@@ -8,6 +8,8 @@ export interface User {
   links: string;
 }
 
+export type HandleData = Pick<User ,"name" | "handle" | "description" | "image" | "links">;
+
 export type RegisterForm = Pick<User, "name" | "email" | "handle"> & {
   password: string;
   passwordConfirmation: string;

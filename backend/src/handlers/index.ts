@@ -154,12 +154,10 @@ export class AppHandler {
               });
             }
 
-            return res
-              .status(500)
-              .json({
-                message:
-                  "An unexpected error ocurred while saving the image in the server",
-              });
+            return res.status(500).json({
+              message:
+                "An unexpected error ocurred while saving the image in the server",
+            });
           },
         );
       });
@@ -169,5 +167,21 @@ export class AppHandler {
       const err = new Error("Error uploading profile picture");
       return res.status(500).json({ message: err.message });
     }
+  };
+
+  getUserByHandle = async (req: Request, res: Response) => {
+    const { handle = null } = req.params;
+
+    if (!handle) return res.status(400).json({ message: "Invalid handler", user: null });
+
+    const user = await User.findOne({ handle: handle });
+
+    if (!user) return res.status(404).json({ message: "User not found", user: null });
+
+    const formattedUser = UserResponseDto.fromModel(user);
+
+    const {email, ...userWithoutEmail} = formattedUser;
+
+    return res.status(200).json({ user: userWithoutEmail, message: "User found" });
   };
 }

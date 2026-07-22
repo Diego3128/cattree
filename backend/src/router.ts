@@ -46,6 +46,9 @@ export class AppRouter {
       this.appHandler.uploadProfilePic,
     );
 
+    //route is not "/:handle" to avoid clashes with similar get routes like "/user"
+    router.get("/user-profile/:handle" , this.appHandler.getUserByHandle);
+
     return router;
     // this object is required by the main express app
   }

@@ -1,11 +1,10 @@
 import { isAxiosError } from "axios";
 import { axiosClient } from "./axios";
-import type { User } from "../../interfaces";
+import type { HandleData, User } from "../../interfaces";
 
 export class CattreApi {
   /**
-   * This method logs in an user & returns an object with the success status and an array of messages
-   * @param data RegisterForm
+   * This method gets the authenticated user
    */
   static getUser = async (): Promise<User> => {
     try {
@@ -22,6 +21,21 @@ export class CattreApi {
         );
       }
       throw new Error("Un expected error while fetching the user");
+    }
+  };
+
+  static getUserByHandle = async (handle: string): Promise<HandleData | null> => {
+    try {
+      const { data } = await axiosClient.get(`/api/v1/user-profile/${handle}`);
+      // console.log({ data });
+      return data.user as HandleData;
+    } catch (error) {
+      if (isAxiosError(error)) {
+        if (error.response?.status === 404) {
+          return null;
+        }
+      }
+      throw new Error("Error trying to fetch the user");
     }
   };
 
@@ -51,7 +65,8 @@ export class CattreApi {
     try {
       const formData = new FormData();
       formData.append("image", file);
-      const {data} : {data: {message: string, link: string}} =  await axiosClient.post("/api/v1/user/image", formData);
+      const { data }: { data: { message: string; link: string } } =
+        await axiosClient.post("/api/v1/user/image", formData);
       return data;
     } catch (error) {
       if (isAxiosError(error)) {
