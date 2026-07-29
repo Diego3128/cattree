@@ -1,18 +1,27 @@
-import { BiLogOut } from "react-icons/bi";
+import { Link, useLocation } from "react-router-dom";
+import AdminNavigation from "../../components/nav/AdminNavigation";
+import HomeNavigation from "../../components/nav/HomeNavigation";
+import Logo from "./Logo";
 
 export default function AppNavBar() {
+  const { pathname } = useLocation();
+
+  console.log({ pathname });
+
+  const isAdminPage = pathname.startsWith("/admin");
+
+  const isHomePage = pathname === "/";
+
   return (
-    <div className="fixed top-0 left-0 w-full flex justify-between px-2 pb-1 bg-white ">
+    <div className="fixed z-50 top-0 left-0 w-full flex justify-between px-2 pb-1 bg-white ">
       <nav className="flex gap-1">
-        <button className="flex justify-center items-center gap-2 bg-purple-400 rounded-br-lg rounded-bl-lg py-1.5 px-2.5 text-sm font-medium text-gray-50 hover:opacity-90 cursor-pointer ">
-          <span>Log Out</span>
-          <BiLogOut />
-        </button>
+        {isAdminPage && <AdminNavigation />}
+
+        {isHomePage && <HomeNavigation />}
       </nav>
 
-      <div className="flex justify-center items-center font-medium pt-0.5">
-        <h1 className="text-gray-600">Cattree</h1>
-        <img className="size-8" src="/assets/logo.png" alt="cattree logo" />
+      <div>
+        <Logo />
       </div>
     </div>
   );

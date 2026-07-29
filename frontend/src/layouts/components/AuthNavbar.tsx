@@ -1,3 +1,4 @@
+import Logo from "./Logo";
 import NavLink from "./NavLink";
 
 export default function AuthNavbar() {
@@ -8,9 +9,8 @@ export default function AuthNavbar() {
         <NavLink text="Login" href="/auth/login" />
       </nav>
 
-      <div className="flex justify-center items-center font-medium pt-0.5">
-        <h1 className="text-gray-600">Cattree</h1>
-        <img className="size-8" src="/assets/logo.png" alt="cattree logo" />
+      <div >
+        <Logo/>
       </div>
     </div>
   );
