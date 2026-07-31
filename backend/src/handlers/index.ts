@@ -172,16 +172,41 @@ export class AppHandler {
   getUserByHandle = async (req: Request, res: Response) => {
     const { handle = null } = req.params;
 
-    if (!handle) return res.status(400).json({ message: "Invalid handler", user: null });
+    if (!handle)
+      return res.status(400).json({ message: "Invalid handle", user: null });
 
     const user = await User.findOne({ handle: handle });
 
-    if (!user) return res.status(404).json({ message: "User not found", user: null });
+    if (!user)
+      return res.status(404).json({ message: "User not found", user: null });
 
     const formattedUser = UserResponseDto.fromModel(user);
 
-    const {email, ...userWithoutEmail} = formattedUser;
+    const { email, ...userWithoutEmail } = formattedUser;
 
-    return res.status(200).json({ user: userWithoutEmail, message: "User found" });
+    return res
+      .status(200)
+      .json({ user: userWithoutEmail, message: "User found" });
+  };
+
+  isHandleAvailable = async (req: Request, res: Response) => { 
+    let handle = req.body?.handle ?? null;
+
+    if (!handle)
+      return res.status(400).json({ message: "The handle is required", user: null });
+
+    handle = Slug.slug(handle as string);
+
+    const user = await User.findOne({ handle: handle });
+
+    if (!user) {
+      return res
+        .status(200)
+        .json({ message: `Handle '${handle}' available`, available: true });
+    } else {
+      return res
+        .status(409)
+        .json({ message: `Handle '${handle}' already taken`, available: false });
+    }
   };
 }

@@ -49,6 +49,9 @@ export class AppRouter {
     //route is not "/:handle" to avoid clashes with similar get routes like "/user"
     router.get("/user-profile/:handle" , this.appHandler.getUserByHandle);
 
+    router.post("/check-handle-availability" , this.appHandler.isHandleAvailable);
+
+
     return router;
     // this object is required by the main express app
   }

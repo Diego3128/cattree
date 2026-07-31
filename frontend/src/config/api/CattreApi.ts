@@ -1,4 +1,4 @@
-import { isAxiosError } from "axios";
+import { AxiosError, isAxiosError } from "axios";
 import { axiosClient } from "./axios";
 import type { HandleData, User } from "../../interfaces";
 
@@ -14,7 +14,7 @@ export class CattreApi {
       return data.user as User;
     } catch (error) {
       if (isAxiosError(error)) {
-        // console.log({error});
+        console.log({error});
         throw new Error(
           error.response?.data.message ??
             "Un expected error while fetching the user",
@@ -24,7 +24,9 @@ export class CattreApi {
     }
   };
 
-  static getUserByHandle = async (handle: string): Promise<HandleData | null> => {
+  static getUserByHandle = async (
+    handle: string,
+  ): Promise<HandleData | null> => {
     try {
       const { data } = await axiosClient.get(`/api/v1/user-profile/${handle}`);
       // console.log({ data });
@@ -76,6 +78,28 @@ export class CattreApi {
         );
       }
       throw new Error("Un expected error while uploading the user image");
+    }
+  };
+
+
+
+  static checkHandleAvailability = async (handle: string): Promise<{message: string, available: boolean}> => {
+    try {
+      const { data } = await axiosClient.post(
+        `/api/v1/check-handle-availability`,
+        { handle: handle },
+      );
+      if (typeof data.available !== "undefined") {
+        return data as {message: string, available: boolean};
+      }
+      throw new Error("Error checking handle availability");
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        if (typeof error.response?.data.available !== "undefined") {
+          return error.response?.data as {message: string, available: boolean};
+        }
+      }
+      throw new Error("Error checking handle availability");
     }
   };
 }

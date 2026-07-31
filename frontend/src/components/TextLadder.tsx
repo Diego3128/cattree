@@ -41,7 +41,7 @@ export default function TextLadder() {
   useEffect(() => {
     let intervalId = setInterval(() => {
       updateActiveNumber();
-    }, 2000);
+    }, 1500);
 
     return () => {
       clearInterval(intervalId);
@@ -60,12 +60,12 @@ export default function TextLadder() {
 //   console.log(orderedPhrases);
 
   return (
-    <div className="relative  py-5 flex flex-col gap-3">
+    <div className="relative  py-5 flex flex-col gap-1 lg:gap-3">
       {orderedPhrases.map((phrase) => (
         <span
           style={{
             transform: phrase.show
-              ? `translateX(${phrase.id * 30}px)`
+              ? `translateX(${phrase.id * 20}px)`
               : `translateX(0px)`,
           }}
           key={phrase.id}

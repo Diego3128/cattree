@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import AdminNavigation from "../../components/nav/AdminNavigation";
 import HomeNavigation from "../../components/nav/HomeNavigation";
 import Logo from "./Logo";
