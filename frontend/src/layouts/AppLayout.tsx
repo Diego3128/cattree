@@ -1,23 +1,26 @@
 import { Navigate } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import { CattreApi } from "../config/api/CattreApi";
 import { Loader } from "../components/Loader";
 import UserTree from "../components/UserTree";
+import { useAuth } from "../auth/useAuth";
 
+/**
+ * This Layout must only be used for pages that require access to the authenticated user.
+ * This Layout strictly redirects to the /login page during error or if no user is ever found
+ * This Layout also shows a loading state.
+ */
 export default function AppLayout() {
-  // REACTIVE QUERY HOOK TO FETCH THE AUTHENTICATED USER DATA
-  const { data, error, isLoading, isSuccess, isError } = useQuery({
-    queryKey: ["get-auth-user"],
-    queryFn: CattreApi.getUser,
-    retry: 1,
-    refetchOnWindowFocus: false,
-  });
 
-  console.log({data, error: error?.message, isError, isSuccess, isLoading});
+  const { isError, isLoading, user: data } = useAuth();
 
-  if (isLoading) return <Loader text="Validating session..."/>;
-  if (isError) return <Navigate to={"/auth/login"}></Navigate>;
+  if (isLoading) return <Loader text="Validating session..." />;
+  if (isError) {
+    return <Navigate to={"/auth/login"}></Navigate>;
+  }
 
   //when data changes the UserTree component will re-render
-  if(data) return (<UserTree user={data} />);
+  if (data) {
+    return <UserTree user={data} />;
+  } else {
+    return <Navigate to={"/auth/login"}></Navigate>;
+  }
 }
