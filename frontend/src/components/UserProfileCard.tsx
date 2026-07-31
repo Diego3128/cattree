@@ -2,6 +2,8 @@ import type {  User } from "../interfaces";
 import { getUserSocialLinksFromString } from "../helpers";
 import UserLinkList from "./UserLinkList";
 
+import { Link } from "react-router-dom";
+
 interface Props {
   user: User;
 }
@@ -11,12 +13,12 @@ export default function UserProfileCard({ user }: Props) {
 
 
   return (
-    <div className="bg-white shadow-xl border border-purple-100 shadow-gray-200 min-h-96 rounded-sm space-y-2.5 ">
+    <div className="bg-white border border-purple-100  min-h-96 rounded-sm space-y-2.5 ">
       <h2 className="p-2 bg-purple-400 rounded-br-xl rounded-bl-xl text-center font-bold text-white max-w-11/12 w-fit mx-auto">
         Checkout my profile:
-        <span className="font-bold bg-white inline ml-2 p-1 text-gray-500 rounded-sm">
+        <Link to={`/${user.handle}`} target="_blank" className="font-bold bg-white inline ml-2 p-1 text-gray-500 rounded-sm">
           /{user.handle}
-        </span>
+        </Link>
       </h2>
 
       <div className="flex justify-center">

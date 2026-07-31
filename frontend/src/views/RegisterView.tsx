@@ -4,10 +4,15 @@ import type { RegisterForm } from "../interfaces";
 
 import { toast } from "react-toastify";
 import { AuthService } from "../config/services/AuthService";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export default function RegisterView() {
+  const { state } = useLocation();
+
+  const navigate = useNavigate();
+
   const initalValues: RegisterForm = {
-    handle: "",
+    handle: state?.handle ?? "",
     name: "",
     email: "",
     password: "",
@@ -26,11 +31,15 @@ export default function RegisterView() {
   // console.log({touchedFields});
 
   const onSubmit: SubmitHandler<RegisterForm> = async (data) => {
-    const {response, success} = await AuthService.registerUser(data);
-    if(success){
-      response.map(m => toast(m))
-    }else response.map(m => toast.error(m));
-
+    const { response, success } = await AuthService.registerUser(data);
+    if (success) {
+      response.map((m) => toast.info(m));
+      navigate("/auth/login", {
+        state: {
+          email: data.email,
+        },
+      });
+    } else response.map((m) => toast.error(m));
   };
 
   return (

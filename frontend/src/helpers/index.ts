@@ -1,5 +1,8 @@
 import type { CattreeLink, SocialLink } from "../interfaces";
 
+import  slugify from 'react-slugify';
+
+
 export const validateURL = (url: string): boolean => {
   const pattern =
     /^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_+.~#?&//=]*)$/;
@@ -44,3 +47,10 @@ export const getUserSocialLinksFromString = (links: string): SocialLink[] => {
     return [];
   }
 };
+
+
+export const createSlug = (text: string)=> {
+  return slugify(text, {
+    delimiter: '-',
+  })
+}

@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import type { SocialLink, User } from "../interfaces";
 import SocialLinkItem from "./SocialLinkItem";
-import { DndContext, type DragEndEvent, closestCenter } from "@dnd-kit/core";
+import {
+  DndContext,
+  type DragEndEvent,
+  closestCenter,
+} from "@dnd-kit/core";
 import {
   SortableContext,
   verticalListSortingStrategy,
@@ -13,10 +17,12 @@ interface Props {
   allLinks: SocialLink[];
 }
 export default function UserLinkList({ allLinks }: Props) {
-  const [enabledLinks, setEnabledLinks] = useState(allLinks.filter(Link => Link.enabled));
+  const [enabledLinks, setEnabledLinks] = useState(
+    allLinks.filter((Link) => Link.enabled),
+  );
 
   useEffect(() => {
-    setEnabledLinks(allLinks.filter(Link => Link.enabled));
+    setEnabledLinks(allLinks.filter((Link) => Link.enabled));
   }, [allLinks]);
 
   // console.log({ enabledLinks, allLinks });
@@ -28,32 +34,55 @@ export default function UserLinkList({ allLinks }: Props) {
     //over.id: drop end position (where the drag finished)
     const { active, over } = e;
     if (over && over.id) {
-      const currentLinkIndex = enabledLinks.findIndex((link) => link.id === active.id);
-      const targetLinkIndex = enabledLinks.findIndex((link) => link.id === over.id,);
+      const currentLinkIndex = enabledLinks.findIndex(
+        (link) => link.id === active.id,
+      );
+      const targetLinkIndex = enabledLinks.findIndex(
+        (link) => link.id === over.id,
+      );
 
       //order enabledLinks array, move element from currentLinkIndex to targetLinkIndex
-      const orderedLinks = arrayMove(enabledLinks, currentLinkIndex, targetLinkIndex)
-      .map(((link, i) => ({...link, id: i + 1})));// Arrange ids in order
+      const orderedLinks = arrayMove(
+        enabledLinks,
+        currentLinkIndex,
+        targetLinkIndex,
+      ).map((link, i) => ({ ...link, id: i + 1 })); // Arrange ids in order
 
       //get disabled links
-      const disabledLinks = allLinks.filter(link => !link.enabled);
+      const disabledLinks = allLinks.filter((link) => !link.enabled);
 
       const finalLinks = [...disabledLinks, ...orderedLinks];
       //update user object in cache while keeping disabled links
-      queryClient.setQueryData(["get-auth-user"], (prevData: User)=> {
+      queryClient.setQueryData(["get-auth-user"], (prevData: User) => {
         return {
           ...prevData,
-          links: JSON.stringify(finalLinks)
-        }
-
-      }) ;
+          links: JSON.stringify(finalLinks),
+        };
+      });
       // console.log({activeId: active.id, overId: over.id, currentLinkIndex, targetLinkIndex, finalLinks});
       setEnabledLinks(orderedLinks); //optional, when setting the query data for get-auth-user the component will re-render the new values. But keeping it makes the component smoother
     }
   };
 
+  // const sensors = useSensors(
+  //   useSensor(PointerSensor, {
+  //     activationConstraint: {
+  //       distance: 5,
+  //     },
+  //   }),
+  //   useSensor(TouchSensor, {
+  //     activationConstraint: {
+  //       delay: 200,
+  //       tolerance: 5,
+  //     },
+  //   }),
+  // );
+
   return (
-    <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+    <DndContext
+      collisionDetection={closestCenter}
+      onDragEnd={handleDragEnd}
+    >
       <ul className="p-2 py-4 flex flex-col gap-3 overflow-hidden">
         <SortableContext
           items={enabledLinks}

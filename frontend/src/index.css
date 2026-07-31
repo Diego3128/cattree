@@ -5,3 +5,7 @@
 input:focus {
   outline: none;
 }
+
+@theme{
+    --background-image-hero: url('assets/bg.svg');
+}

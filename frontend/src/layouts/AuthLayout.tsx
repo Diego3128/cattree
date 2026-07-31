@@ -6,7 +6,7 @@ export default function AuthLayout() {
     <>
       <div className="bg-gray-50 text-gray-800 min-h-dvh">
         <AuthNavbar />
-        <div>
+        <div className="pt-10">
           <Outlet />
         </div>
       </div>

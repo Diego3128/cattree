@@ -3,10 +3,19 @@ import type { LoginForm } from "../interfaces";
 import FormErrorLabel from "./shared/components/FormErrorLabel";
 import { toast } from "react-toastify";
 import { AuthService } from "../config/services/AuthService";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 export default function LoginView() {
+  const [navigating, setNavigating] = useState(false);
+
+  const navigate = useNavigate();
+
+  const {state} = useLocation();
+
+
   const initalValues: LoginForm = {
-    email: "",
+    email: state?.email ?? "",
     password: "",
   };
 
@@ -22,7 +31,10 @@ export default function LoginView() {
   const onSubmit: SubmitHandler<LoginForm> = async (data) => {
     const { response, success } = await AuthService.loginUser(data);
     if (success) {
-      response.map((m) => toast(m));
+      response.map((m) => toast.info(m));
+      //redirect in 2s
+      setNavigating(true);
+      navigate("/admin");
     } else response.map((m) => toast.error(m));
   };
 
@@ -97,9 +109,9 @@ export default function LoginView() {
           </div>
 
           <button
-            disabled={isSubmitting}
+            disabled={isSubmitting || navigating}
             type="submit"
-            className="w-full max-w-sm mx-auto block mt-10 rounded-xl  py-3 text-sm font-semibold  transition-all hover:opacity-90 active:scale-[0.99] bg-purple-400 text-white uppercase"
+            className="w-full max-w-sm mx-auto block mt-10 rounded-xl  py-3 text-sm font-semibold  transition-all hover:opacity-90 active:scale-[0.99] bg-purple-400 text-white uppercase disabled:opacity-70"
           >
             {isSubmitting ? "Logging In..." : "Log In"}
           </button>
