@@ -6,9 +6,10 @@ import { Link } from "react-router-dom";
 
 interface Props {
   user: User;
+  enableDnD: boolean;
 }
 
-export default function UserProfileCard({ user }: Props) {
+export default function UserProfileCard({ user, enableDnD }: Props) {
   const allLinks = getUserSocialLinksFromString(user.links);
 
   return (
@@ -73,7 +74,7 @@ export default function UserProfileCard({ user }: Props) {
         <h2 className="w-fit p-2 mb-2 bg-purple-400 pr-6 rounded-tr-lg rounded-br-lg text-white font-medium capitalize">
           My socials
         </h2>
-        <UserLinkList allLinks={allLinks} />
+        <UserLinkList allLinks={allLinks} enableDnD={enableDnD} />
       </div>
     </div>
   );

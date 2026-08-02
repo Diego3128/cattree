@@ -27,12 +27,12 @@ export default function Router() {
             <Route path="profile" element={<ProfileView />}></Route>
           </Route>
 
-          <Route path="/:handle" element={<AuthLayout />}>
-            <Route index={true} element={<HandleView />}></Route>
-          </Route>
-
           <Route path="/not-found" element={<AuthLayout />}>
             <Route index={true} element={<NotFoundPage />}></Route>
+          </Route>
+
+          <Route path="/:handle" element={<AuthLayout />}>
+            <Route index={true} element={<HandleView />}></Route>
           </Route>
 
           <Route path="/" element={<HomeView />}></Route>

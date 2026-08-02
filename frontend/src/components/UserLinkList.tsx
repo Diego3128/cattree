@@ -1,22 +1,21 @@
 import { useEffect, useState } from "react";
 import type { SocialLink, User } from "../interfaces";
 import SocialLinkItem from "./SocialLinkItem";
-import {
-  DndContext,
-  type DragEndEvent,
-  closestCenter,
-} from "@dnd-kit/core";
+import { DndContext, type DragEndEvent, closestCenter } from "@dnd-kit/core";
 import {
   SortableContext,
   verticalListSortingStrategy,
   arrayMove,
 } from "@dnd-kit/sortable";
 import { useQueryClient } from "@tanstack/react-query";
+import SocialLinkItemNoDnD from "./SocialLinkItemNoDnD";
 
 interface Props {
   allLinks: SocialLink[];
+  enableDnD: boolean;
 }
-export default function UserLinkList({ allLinks }: Props) {
+export default function UserLinkList({ allLinks, enableDnD }: Props) {
+
   const [enabledLinks, setEnabledLinks] = useState(
     allLinks.filter((Link) => Link.enabled),
   );
@@ -78,21 +77,28 @@ export default function UserLinkList({ allLinks }: Props) {
   //   }),
   // );
 
-  return (
-    <DndContext
-      collisionDetection={closestCenter}
-      onDragEnd={handleDragEnd}
-    >
+  if (enableDnD) {
+    return (
+      <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+        <ul className="p-2 py-4 flex flex-col gap-3 overflow-hidden">
+          <SortableContext
+            items={enabledLinks}
+            strategy={verticalListSortingStrategy}
+          >
+            {enabledLinks.map((enabledLink) => (
+              <SocialLinkItem key={enabledLink.name} link={enabledLink} />
+            ))}
+          </SortableContext>
+        </ul>
+      </DndContext>
+    );
+  } else {
+    return (
       <ul className="p-2 py-4 flex flex-col gap-3 overflow-hidden">
-        <SortableContext
-          items={enabledLinks}
-          strategy={verticalListSortingStrategy}
-        >
-          {enabledLinks.map((enabledLink) => (
-            <SocialLinkItem key={enabledLink.name} link={enabledLink} />
-          ))}
-        </SortableContext>
+        {enabledLinks.map((enabledLink) => (
+          <SocialLinkItemNoDnD key={enabledLink.name} link={enabledLink} />
+        ))}
       </ul>
-    </DndContext>
-  );
+    );
+  }
 }

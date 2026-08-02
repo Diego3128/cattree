@@ -19,7 +19,7 @@ export type LoginForm = Pick<User, "email"> & {
   password: string;
 };
 
-export type UserProfileForm = Pick<User, "handle" | "description">;
+export type UserProfileForm = Pick<User, "name" | "handle" | "description">;
 
 /** Database object type */
 export type SocialLink = {

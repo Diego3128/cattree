@@ -11,12 +11,13 @@ import { AuthenticatedRequest } from "../config/types/express";
 import { formidable } from "formidable";
 import cloudinary from "../config/plugins/cloudinary";
 import { UUID } from "../config/adapters/uuid.adapter";
+import { isValidSlug } from "../config/utils";
 
 // simple controller
 export class AppHandler {
   registerNewUser = async (req: Request, res: Response) => {
     const registerBody = RegisterUserDTO.createObject(req.body);
-    console.log({ registerBody });
+    // console.log({ registerBody });
     // matchedData method extracts ONLY the validated keys.
     const { email, handle, name, password } = registerBody;
     try {
@@ -79,10 +80,21 @@ export class AppHandler {
   updateProfile = async (req: AuthenticatedRequest, res: Response) => {
     try {
       let {
+        name,
         handle,
         description = "",
         links,
-      }: { handle: string; description: string; links: string } = req.body;
+      }: {
+        name: string;
+        handle: string;
+        description: string;
+        links: string;
+      } = req.body;
+
+      if (!isValidSlug(handle)) {
+        return res.status(400).json({message:"The handle can only contain letters, numbers, hyphens, and underscores"});
+      }
+      // Format handle. Handle already validated user-profile-validator.middleware.ts
       const handleSlug = Slug.slug(handle);
       // console.log({ handleSlug });
 
@@ -92,6 +104,7 @@ export class AppHandler {
         return res.status(409).json({ message: error.message });
       }
       //update user
+      req.user.name = name;
       req.user.handle = handleSlug;
       req.user.description = description;
       req.user.links = links; // "links" is already an stringified array
@@ -189,11 +202,13 @@ export class AppHandler {
       .json({ user: userWithoutEmail, message: "User found" });
   };
 
-  isHandleAvailable = async (req: Request, res: Response) => { 
+  isHandleAvailable = async (req: Request, res: Response) => {
     let handle = req.body?.handle ?? null;
 
     if (!handle)
-      return res.status(400).json({ message: "The handle is required", user: null });
+      return res
+        .status(400)
+        .json({ message: "The handle is required", user: null });
 
     handle = Slug.slug(handle as string);
 
@@ -206,7 +221,10 @@ export class AppHandler {
     } else {
       return res
         .status(409)
-        .json({ message: `Handle '${handle}' already taken`, available: false });
+        .json({
+          message: `Handle '${handle}' already taken`,
+          available: false,
+        });
     }
   };
 }

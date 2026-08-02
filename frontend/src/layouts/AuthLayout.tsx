@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import AppNavBar from "./components/AppNavBar";
 import { useAuth } from "../auth/useAuth";
 import { Loader } from "../components/Loader";
@@ -8,11 +8,15 @@ import { Loader } from "../components/Loader";
 export default function AuthLayout() {
   const { isLoading, user } = useAuth();
 
+  const {pathname} =  useLocation();
+
+
   if (isLoading) {
     return <Loader text="Validating session..." />;
   }
 
-  if (user) return <Navigate to={"/admin"}></Navigate>;
+  // do not allow authenticated users to enter auth pages
+  if (user && pathname.startsWith("/auth")) return <Navigate to={"/admin"}></Navigate>;
 
   return (
     <>
