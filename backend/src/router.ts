@@ -3,6 +3,7 @@ import { AppHandler } from "./handlers";
 import { AuthValidor } from "./config/middlewares/auth-validator.middleware";
 import { Auth } from "./config/middlewares/auth.middleware";
 import { UserProfileValidator } from "./config/middlewares/user-profile-validator.middleware";
+import { authLimiter } from "./config/middlewares/rateLimiter.middleware";
 
 export class AppRouter {
   //main controller
@@ -18,6 +19,7 @@ export class AppRouter {
 
     router.post(
       "/auth/register",
+      authLimiter,
       AuthValidor.registerValidationRules,
       AuthValidor.checkAuthValidationErrors,
       this.appHandler.registerNewUser,
@@ -25,6 +27,7 @@ export class AppRouter {
 
     router.post(
       "/auth/login",
+      authLimiter,
       AuthValidor.loginValidationRules,
       AuthValidor.checkAuthValidationErrors,
       this.appHandler.loginUser,
@@ -47,10 +50,12 @@ export class AppRouter {
     );
 
     //route is not "/:handle" to avoid clashes with similar get routes like "/user"
-    router.get("/user-profile/:handle" , this.appHandler.getUserByHandle);
+    router.get("/user-profile/:handle", this.appHandler.getUserByHandle);
 
-    router.post("/check-handle-availability" , this.appHandler.isHandleAvailable);
-
+    router.post(
+      "/check-handle-availability",
+      this.appHandler.isHandleAvailable,
+    );
 
     return router;
     // this object is required by the main express app
