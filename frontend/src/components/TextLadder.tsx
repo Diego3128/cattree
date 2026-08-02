@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 
 const heroPharases = [
-  "no spam",
-  "forever free",
-  "no hidden fees",
-  "limitless links",
-];
+  "One profile",
+  "Easy setup",
+  "Share anywhere",
+  "Built for creators",
+]
 
 export default function TextLadder() {
   const [phrases] = useState(() =>

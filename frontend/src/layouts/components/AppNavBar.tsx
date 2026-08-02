@@ -1,4 +1,4 @@
-import Logo from "./Logo";
+import Logo from "../../components/Logo";
 import { useAuth } from "../../auth/useAuth";
 import { LuUsersRound } from "react-icons/lu";
 import AppNavigation from "../../components/nav/AppNavigation";

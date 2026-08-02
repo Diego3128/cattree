@@ -1,3 +1,5 @@
+import FloatingSocialCloud from "../components/FloatingSocialCloud";
+import Footer from "../components/Footer";
 import HandleCheckForm from "../components/HandleCheckForm";
 import TextLadder from "../components/TextLadder";
 import UserProfileCard from "../components/UserProfileCard";
@@ -61,35 +63,40 @@ export default function HomeView() {
           ></video>
 
           {/* bottom shadow */}
-          <div className="absolute left-0 -bottom-2 w-full h-2 bg-purple-500/90 shadow-[0_0_20px_8px_rgba(168,85,247,0.8)]"></div>
+          <div className="absolute left-0 -bottom-2 w-full h-2 bg-purple-500/90 shadow-[0_0_20px_8px_rgba(168,85,247,0.8)] "></div>
 
-          <div className="group  max-w-7xl mx-auto lg:flex relative z-20 ">
-            <div className="lg:w-1/2 max-w-2xl mx-auto pt-15 px-4 ">
-              <h1 className="text-white bg-purple-500/70 p-3 text-2xl font-bold rounded-lg -rotate-1 backdrop-blur-md capitalize mb-5">
-                All your socials in a single place
-              </h1>
-              <p className=" max-w-96 text-xl text-balance font-thin text-white  ">
-                Join the community and manage all your social media profiles in
-                one place.
-              </p>
+          <div className="relative  z-20 max-h-full overflow-y-auto hide-scroll">
+            <div className="max-w-7xl mx-auto lg:flex ">
+              <div className="lg:w-1/2 max-w-2xl mx-auto pt-15 px-4 ">
+                <h1 className="text-white bg-purple-500/70 p-3 text-2xl font-bold rounded-lg -rotate-1 backdrop-blur-md capitalize mb-5">
+                  All your socials in a single place
+                </h1>
+                <p className="max-w-96 text-xl text-balance font-thin text-white  ">
+                  Join the community and manage all your social media profiles
+                  in one place.
+                </p>
 
-              <TextLadder />
-              <div className="max-w-xl mx-auto lg:mt-10">
-                <HandleCheckForm />
+                <TextLadder />
+                <div className="max-w-xl mx-auto lg:mt-10">
+                  <HandleCheckForm />
+                </div>
+              </div>
+
+              <div className="relative pb-10 mx-auto max-w-112.5 lg:w-2/3 lg:py-15  group-hover:scale-[1.01] transition-all duration-500 px-4">
+                <div className="py-6 px-3 bg-gray-50/5 backdrop-blur-xs rounded-md">
+                  <UserProfileCard user={genericUser} />
+                </div>
               </div>
             </div>
 
-            <div className="relative pb-10 mx-auto max-w-112.5 lg:w-2/3 lg:py-15  group-hover:scale-[1.01] transition-all duration-500 px-4">
-              <div className="py-6 px-3 bg-gray-50/5 backdrop-blur-xs rounded-md">
-                <UserProfileCard user={genericUser} />
-              </div>
+            {/* Floating icons container */}
+            <div className="relative bottom-0 lg:bottom-15  lg:left-0 w-full z-50 h-48 lg:h-30  pointer-events-none">
+              <FloatingSocialCloud />
             </div>
           </div>
         </div>
 
-        <div className="py-40">
-          <h2>Hello</h2>
-        </div>
+        <Footer />
       </main>
     </>
   );

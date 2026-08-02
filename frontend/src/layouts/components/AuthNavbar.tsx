@@ -1,4 +1,4 @@
-import Logo from "./Logo";
+import Logo from "../../components/Logo";
 import NavLink from "./NavLink";
 
 export default function AuthNavbar() {
