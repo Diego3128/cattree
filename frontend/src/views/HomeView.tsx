@@ -84,7 +84,11 @@ export default function HomeView() {
 
               <div className="relative pb-10 mx-auto max-w-112.5 lg:w-2/3 lg:py-15  group-hover:scale-[1.01] transition-all duration-500 px-4">
                 <div className="py-6 px-3 bg-gray-50/5 backdrop-blur-xs rounded-md">
-                  <UserProfileCard user={genericUser} enableDnD={true} />
+                  <UserProfileCard
+                    updateUserLinks={false}
+                    user={genericUser}
+                    enableDnD={true}
+                  />
                 </div>
               </div>
             </div>

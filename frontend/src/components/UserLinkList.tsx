@@ -13,9 +13,13 @@ import SocialLinkItemNoDnD from "./SocialLinkItemNoDnD";
 interface Props {
   allLinks: SocialLink[];
   enableDnD: boolean;
+  updateUserLinks?: boolean; // Updates the real links of the user object in cache. The HomeView component uses the UserProfileCard for decoration purposes. it should not update the real links.
 }
-export default function UserLinkList({ allLinks, enableDnD }: Props) {
-
+export default function UserLinkList({
+  allLinks,
+  enableDnD,
+  updateUserLinks = true,
+}: Props) {
   const [enabledLinks, setEnabledLinks] = useState(
     allLinks.filter((Link) => Link.enabled),
   );
@@ -51,13 +55,16 @@ export default function UserLinkList({ allLinks, enableDnD }: Props) {
       const disabledLinks = allLinks.filter((link) => !link.enabled);
 
       const finalLinks = [...disabledLinks, ...orderedLinks];
-      //update user object in cache while keeping disabled links
-      queryClient.setQueryData(["get-auth-user"], (prevData: User) => {
-        return {
-          ...prevData,
-          links: JSON.stringify(finalLinks),
-        };
-      });
+      
+      if (updateUserLinks) {
+        //update user object in cache while keeping disabled links
+        queryClient.setQueryData(["get-auth-user"], (prevData: User) => {
+          return {
+            ...prevData,
+            links: JSON.stringify(finalLinks),
+          };
+        });
+      }
       // console.log({activeId: active.id, overId: over.id, currentLinkIndex, targetLinkIndex, finalLinks});
       setEnabledLinks(orderedLinks); //optional, when setting the query data for get-auth-user the component will re-render the new values. But keeping it makes the component smoother
     }
