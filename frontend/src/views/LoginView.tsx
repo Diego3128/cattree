@@ -3,16 +3,15 @@ import type { LoginForm } from "../interfaces";
 import FormErrorLabel from "./shared/components/FormErrorLabel";
 import { toast } from "react-toastify";
 import { AuthService } from "../config/services/AuthService";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function LoginView() {
+  // console.log("re-rendered");
   const [navigating, setNavigating] = useState(false);
 
-  const navigate = useNavigate();
-
-  const {state} = useLocation();
-
+  const { state } = useLocation();
 
   const initalValues: LoginForm = {
     email: state?.email ?? "",
@@ -28,13 +27,18 @@ export default function LoginView() {
   // console.log({errors});
   // console.log({touchedFields});
 
+  const queryClient = useQueryClient();
+
   const onSubmit: SubmitHandler<LoginForm> = async (data) => {
     const { response, success } = await AuthService.loginUser(data);
     if (success) {
       response.map((m) => toast.info(m));
-      //redirect in 2s
+      //when invalidating the query the AuthLayout will be re-rendered and will redirect to /admin
       setNavigating(true);
-      navigate("/admin");
+      await queryClient.invalidateQueries({
+        queryKey: ["get-auth-user"],
+      });
+
     } else response.map((m) => toast.error(m));
   };
 

@@ -9,3 +9,29 @@ input:focus {
 @theme{
     --background-image-hero: url('assets/bg.svg');
 }
+
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(4deg);
+  }
+}
+
+/* utility classes */
+.hide-scroll{
+ /* Firefox */
+  scrollbar-width: none;
+  
+  /* IE and Legacy Edge */
+  -ms-overflow-style: none;
+}
+
+/* Safari, Chrome, and Opera */
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}

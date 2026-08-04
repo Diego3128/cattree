@@ -16,11 +16,11 @@ export default function ProfileView() {
     onError: (err) => {
       toast.error(err.message ?? "Error updating the profile");
     },
-    onSuccess: (data) => {
-      console.log({ data });
+    onSuccess: () => {
+      // console.log({ data });
       toast.success("Profile updated successfully");
       //delete cache data and refetch
-      console.log("invalidate queries");
+      // console.log("invalidate queries");
       queryclient.invalidateQueries({ queryKey: ["get-auth-user"] });
     },
   });
@@ -57,6 +57,7 @@ export default function ProfileView() {
   };
 
   const initalValues: UserProfileForm = {
+    name: data.name,
     handle: data.handle ?? "",
     description: data.description ?? "",
   };
@@ -71,7 +72,13 @@ export default function ProfileView() {
     formData,
   ) => {
     //create user object with new values for handle & description taken from the form
-    const userObject: User = {...data, description: formData.description, handle: formData.handle};
+    const userObject: User = {
+      ...data,
+      description: formData.description,
+      handle: formData.handle,
+      name: formData.name,
+    };
+
     await updateProfileMutation.mutateAsync(userObject);
   };
 
@@ -88,12 +95,40 @@ export default function ProfileView() {
         <div className="grid gap-4 sm:gap-8">
           <div className="space-y-1">
             <label
+              htmlFor="name"
+              className="block text-xs font-semibold uppercase tracking-wider text-gray-600"
+            >
+              Name
+            </label>
+            <input
+              spellCheck={false}
+              type="text"
+              id="name"
+              required
+              placeholder="John Doe"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-purple-400 focus:bg-white"
+              {...register("name", {
+                required: "The name is required",
+                maxLength: {
+                  value: 30,
+                  message: "The name must be less or equal to 30 characters",
+                },
+              })}
+            />
+            {errors.name?.message && (
+              <FormErrorLabel>{errors.name?.message}</FormErrorLabel>
+            )}
+          </div>
+
+          <div className="space-y-1">
+            <label
               htmlFor="handle"
               className="block text-xs font-semibold uppercase tracking-wider text-gray-600"
             >
               Handle
             </label>
             <input
+              spellCheck={false}
               type="text"
               id="handle"
               required
@@ -120,6 +155,7 @@ export default function ProfileView() {
               Description
             </label>
             <textarea
+              spellCheck={false}
               id="description"
               required
               className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-purple-400 focus:bg-white min-h-44 max-h-44"

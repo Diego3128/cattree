@@ -35,7 +35,7 @@ export default function LinkTreeView() {
 
     /** Updates user profile with empty array */
   const resetUserSocialLinks = async () => {
-    console.log("resetting links");
+    // console.log("resetting links");
     const user: User = queryclient.getQueryData(["get-auth-user"])!; //get latest user object
     await updateProfileMutation.mutateAsync({
       ...user,
@@ -69,7 +69,9 @@ export default function LinkTreeView() {
 
   useEffect(() => {
     //set user links to socialLinks component
-    setUserSocialLinks(user.links);
+    if(user){
+      setUserSocialLinks(user.links);
+    }
   }, []);
 
   const onUrlChange = (e: ChangeEvent<HTMLInputElement>) => {

@@ -1,0 +1,27 @@
+import type { SocialLink } from "../interfaces";
+
+interface Props {
+  link: SocialLink;
+}
+export default function SocialLinkItemNoDnD({ link }: Props) {
+  return (
+    <li className="group  border bg-white border-gray-200 rounded-lg hover:border-purple-400 active:border-purple-400 px-1 ">
+      <a
+        draggable={false}
+        href={link.url}
+        target="_blank"
+        className="bg-white flex items-center gap-2 p-2"
+      >
+        <div
+          className="size-9  bg-no-repeat bg-center bg-contain"
+          style={{
+            backgroundImage: `url(/assets/social/icon_${link.name}.svg)`,
+          }}
+        ></div>
+        <span className="capitalize font-medium text-gray-600 group-hover:text-purple-500 group-active:text-purple-500">
+          {link.name}
+        </span>
+      </a>
+    </li>
+  );
+}
