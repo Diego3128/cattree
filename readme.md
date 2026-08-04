@@ -57,7 +57,7 @@ Follow these steps to run the backend and frontend services locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/Diego3128/cattree.git](https://github.com/Diego3128/cattree.git)
+git clone https://github.com/Diego3128/cattree.git
 ```
 
 ``` bash
