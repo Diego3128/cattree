@@ -12,6 +12,14 @@
     "dev:nodemon:api": "nodemon src/index.ts --api",
     "start": "npm run build && node ./dist/index.js"
   },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.3.4",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.3.4",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.10.0",

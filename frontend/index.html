@@ -4,25 +4,19 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
 
     <title>Cattree - One Link for All Your Socials & Content</title>
-    <meta
-      name="title"
-      content="Cattree - One Link for All Your Socials & Content"
-    />
     <meta
       name="description"
       content="Combine all your social media links, content, and profile into one clean, customizable link. Create your Cattree profile in seconds."
     />
-    <meta
-      name="keywords"
-      content="link in bio, social links, link aggregator, biolink, cattree, social media manager"
-    />
-    <meta name="author" content="Cattree" />
 
     <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
     <meta property="og:type" content="website" />
-    <!-- <meta property="og:url" content="https://cattree.app/" /> -->
+    <meta property="og:site_name" content="Cattree" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://cattree.app/" />
     <meta
       property="og:title"
       content="Cattree - One Link for All Your Socials & Content"
@@ -31,11 +25,15 @@
       property="og:description"
       content="Combine all your social media links, content, and profile into one clean, customizable link."
     />
-    <!-- <meta property="og:image" content="https://cattree.app/og-image.jpg" /> -->
+    <meta property="og:image" content="https://cattree.app/og-image.jpg" />
+    <meta property="og:image:alt" content="Cattree - one link for all your socials" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <!-- <meta property="twitter:url" content="https://cattree.app/" /> -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="twitter:site" content="@cattree" />
+    <meta property="twitter:url" content="https://cattree.app/" />
     <meta
       property="twitter:title"
       content="Cattree - One Link for All Your Socials & Content"
@@ -44,11 +42,34 @@
       property="twitter:description"
       content="Combine all your social media links, content, and profile into one clean, customizable link."
     />
-    <!-- <meta property="twitter:image" content="https://cattree.app/og-image.jpg" /> -->
+    <meta property="twitter:image" content="https://cattree.app/og-image.jpg" />
+    <meta
+      property="twitter:image:alt"
+      content="Cattree - one link for all your socials"
+    />
 
     <!-- Search Engine Instructions -->
     <meta name="robots" content="index, follow" />
-    <!-- <link rel="canonical" href="https://cattree.app/" /> -->
+    <link rel="canonical" href="https://cattree.app/" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Cattree",
+        "url": "https://cattree.app/",
+        "description": "Combine all your social media links, content, and profile into one clean, customizable link.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Cattree",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://cattree.app/icon.svg"
+          }
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
